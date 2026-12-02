@@ -118,8 +118,8 @@ macOS 桌面版的配置文件通常在 `~/.dsh/profiles/desktop/cordis.patch.ym
 - [ ] 登记到 DSH 插件市场
 
 **更可靠**
-- [ ] 自动测试（token 计算、空闲时间显示、累计命中率）
-- [ ] GitHub Actions 自动检查
+- [x] 自动测试（token 计算、空闲判断、累计命中率、配置校验），运行 `npm test`
+- [x] GitHub Actions 自动检查（Node 20 / 22）
 - [ ] 在更多 DSH 版本上验证
 - [x] `CHANGELOG` 更新记录
 

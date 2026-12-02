@@ -27,6 +27,9 @@
     "dsh": "0.2.2-rc.5",
     "node": ">=20"
   },
+  "scripts": {
+    "test": "node --test tests/index.test.js tests/client.test.js tests/manifest.test.js"
+  },
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",

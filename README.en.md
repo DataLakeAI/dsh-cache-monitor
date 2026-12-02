@@ -108,8 +108,8 @@ Planned directions, not commitments. Suggestions are welcome in [Issues](https:/
 - [ ] List in the DSH plugin marketplace
 
 **Reliability**
-- [ ] Automated tests (token math, idle formatting, cumulative hit rate)
-- [ ] GitHub Actions checks
+- [x] Automated tests (token math, idle logic, cumulative hit rate, config validation): `npm test`
+- [x] GitHub Actions checks (Node 20 / 22)
 - [ ] Verify on more DSH versions
 - [x] `CHANGELOG`
 
