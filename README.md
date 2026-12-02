@@ -29,40 +29,42 @@ DeepSeek Harness (DSH) 的对话插件。
 
 ## 安装
 
-要求：DSH **0.2.2-rc.5**（Desktop 或 Web 对话界面）。
+要求：DSH **0.2.2-rc.5**。已发布到 npm：[dsh-cache-monitor](https://www.npmjs.com/package/dsh-cache-monitor)。
 
-### 命令行安装（推荐）
+### 桌面版（DeepSeek Harness App）
+
+桌面版的插件只能在 App 里管理（`dsh plugin --profile desktop` 会被拒绝）：
+
+1. 打开 DSH，进入 **插件** 面板，点击 **添加插件**。
+2. 搜索 `dsh-cache-monitor` 安装；或者选择从本仓库下载的文件夹。
+3. 看到「缓存失效提醒」显示 **运行中** 即成功，没生效就重启 DSH。
+
+### Web 版 / 其他 profile（命令行）
 
 ```sh
-# 1. 下载源码
-git clone https://github.com/DataLakeAI/dsh-cache-monitor.git ~/dsh-plugins/dsh-cache-monitor
-
-# 2. 安装到 DSH（桌面版用 desktop；Web 版把 desktop 换成 web）
-dsh plugin --profile desktop add ~/dsh-plugins/dsh-cache-monitor
+dsh plugin --profile web add dsh-cache-monitor
 ```
 
-`dsh plugin` 会把参数原样交给 pnpm，在对应 profile 目录里完成安装并写入 `cordis.patch.yml`。
-装完后**重启 DSH**，在 **插件** 面板里看到「缓存失效提醒」显示 **运行中** 即成功。
+`dsh plugin` 会把参数交给 pnpm，在该 profile 目录里安装并挂上插件。装完重启 DSH。
 
-### 界面安装
+### 从源码安装（想改代码时用）
 
-DSH 的 **插件** 面板 → **添加插件** → 选择上面下载的文件夹。
+```sh
+git clone https://github.com/DataLakeAI/dsh-cache-monitor.git ~/dsh-plugins/dsh-cache-monitor
+```
+
+桌面版：在 **添加插件** 里选择这个文件夹。Web 版：`dsh plugin --profile web add ~/dsh-plugins/dsh-cache-monitor`。
+以这种方式安装时，`git pull` 后在插件面板把它关掉再打开即可更新。
 
 ### 更新
 
-```sh
-cd ~/dsh-plugins/dsh-cache-monitor && git pull
-```
-
-插件是以链接方式安装的，拉取新代码后在插件面板把它**关掉再打开**；没生效就重启 DSH，不需要重新安装。
+- 桌面版：在插件面板里更新，或卸载后重新添加。
+- Web 版：`dsh plugin --profile web add dsh-cache-monitor@latest`，然后重启 DSH。
 
 ### 卸载
 
-```sh
-dsh plugin --profile desktop remove dsh-cache-monitor
-```
-
-然后重启 DSH。
+- 桌面版：插件详情页右上角 **卸载**。
+- Web 版：`dsh plugin --profile web remove dsh-cache-monitor`，然后重启 DSH。
 
 ## 触发条件
 
@@ -112,14 +114,14 @@ macOS 桌面版的配置文件通常在 `~/.dsh/profiles/desktop/cordis.patch.ym
 - [ ] 费用估算：按模型单价把「重读约 342K tokens」换算成大致金额
 
 **更好装**
-- [ ] 发布到 npm，支持 `dsh plugin --profile desktop add dsh-cache-monitor` 一条命令安装
+- [x] 发布到 npm（[dsh-cache-monitor](https://www.npmjs.com/package/dsh-cache-monitor)）
 - [ ] 登记到 DSH 插件市场
 
 **更可靠**
 - [ ] 自动测试（token 计算、空闲时间显示、累计命中率）
 - [ ] GitHub Actions 自动检查
 - [ ] 在更多 DSH 版本上验证
-- [ ] `CHANGELOG` 更新记录
+- [x] `CHANGELOG` 更新记录
 
 **其他工具**（会是单独的项目，不放在本仓库）
 - [ ] Claude Code 版：用状态栏或 hook 实现空闲提醒和上下文大小显示

@@ -27,39 +27,41 @@ A conversation plugin for DeepSeek Harness (DSH). After a long pause, the model'
 
 ## Install
 
-Requires DSH **0.2.2-rc.5** (Desktop or Web conversation UI).
+Requires DSH **0.2.2-rc.5**. Published on npm as [dsh-cache-monitor](https://www.npmjs.com/package/dsh-cache-monitor).
 
-### Command line (recommended)
+### Desktop app
+
+Desktop plugins are managed by the app only (`dsh plugin --profile desktop` is refused):
+
+1. Open the **Plugins** panel and click **Add plugin**.
+2. Search for `dsh-cache-monitor`, or pick a folder cloned from this repo.
+3. It should show **Running**; restart DSH if it does not.
+
+### Web UI / other profiles (command line)
 
 ```sh
-# 1. Get the source
-git clone https://github.com/DataLakeAI/dsh-cache-monitor.git ~/dsh-plugins/dsh-cache-monitor
-
-# 2. Install into DSH (desktop app: desktop; web UI: replace desktop with web)
-dsh plugin --profile desktop add ~/dsh-plugins/dsh-cache-monitor
+dsh plugin --profile web add dsh-cache-monitor
 ```
 
-`dsh plugin` forwards its arguments to pnpm inside the profile directory. **Restart DSH** afterwards; the plugin should show **Running** in the Plugins panel.
+Restart DSH afterwards.
 
-### From the UI
+### From source
 
-Plugins panel → **Add plugin** → pick the cloned folder.
+```sh
+git clone https://github.com/DataLakeAI/dsh-cache-monitor.git ~/dsh-plugins/dsh-cache-monitor
+```
+
+Desktop: pick that folder under **Add plugin**. Web: `dsh plugin --profile web add ~/dsh-plugins/dsh-cache-monitor`. After `git pull`, toggle the plugin off and on.
 
 ### Update
 
-```sh
-cd ~/dsh-plugins/dsh-cache-monitor && git pull
-```
-
-It is installed as a link, so just toggle the plugin off and on (restart DSH if needed); no reinstall.
+- Desktop: update from the Plugins panel, or remove and add again.
+- Web: `dsh plugin --profile web add dsh-cache-monitor@latest`, then restart DSH.
 
 ### Uninstall
 
-```sh
-dsh plugin --profile desktop remove dsh-cache-monitor
-```
-
-Then restart DSH.
+- Desktop: **Uninstall** on the plugin detail page.
+- Web: `dsh plugin --profile web remove dsh-cache-monitor`, then restart DSH.
 
 ## When it shows up
 
@@ -102,14 +104,14 @@ Planned directions, not commitments. Suggestions are welcome in [Issues](https:/
 - [ ] Cost estimate: turn "re-read about 342K tokens" into an approximate price
 
 **Installation**
-- [ ] Publish to npm so `dsh plugin --profile desktop add dsh-cache-monitor` works
+- [x] Publish to npm ([dsh-cache-monitor](https://www.npmjs.com/package/dsh-cache-monitor))
 - [ ] List in the DSH plugin marketplace
 
 **Reliability**
 - [ ] Automated tests (token math, idle formatting, cumulative hit rate)
 - [ ] GitHub Actions checks
 - [ ] Verify on more DSH versions
-- [ ] `CHANGELOG`
+- [x] `CHANGELOG`
 
 **Other tools** (separate projects, not in this repo)
 - [ ] Claude Code: idle reminder and context size via the status line or hooks
