@@ -1,0 +1,68 @@
+# Cache Expiry Reminder for DSH
+
+[中文](README.md) · [Details](docs/DETAIL.en.md)
+
+A conversation plugin for DeepSeek Harness (DSH). After a long pause, the model's prompt cache has probably expired, so your next message **re-reads the whole context at full price**. This plugin tells you so above the composer and offers a cheaper way forward.
+
+## What you see
+
+**Normally**: one quiet line above the composer.
+
+> Idle for 12 min · Last request: 342,000 input tokens
+
+**After a long idle**: a warning bar.
+
+> **Cache may have expired** · Idle for 47 min
+> The next message will re-read about 342K tokens of context at full price. To continue this task, compact first with a lower-cost summarization model, then continue with your original model.
+>
+> **[Compact]** [New conversation] [Dismiss this reminder]
+
+| Button | What it does |
+| --- | --- |
+| Compact | Runs DSH's built-in `/compact`. It may call a model to summarize, which costs money. |
+| New conversation | Starts a new conversation in the same workspace; the original stays in the sidebar. |
+| Dismiss this reminder | Hides the bar for this idle period only. |
+
+## Install
+
+Requires DSH **0.2.2-rc.5** (Desktop or Web conversation UI).
+
+1. `git clone https://github.com/DataLakeAI/dsh-cache-monitor.git`
+2. In DSH open the **Plugins** panel, click **Add plugin**, and pick the cloned folder.
+3. The plugin should show **Running**.
+
+After changing the code, toggle the plugin off and on; restart DSH if that is not enough.
+
+## When it shows up
+
+Both must hold (defaults): the conversation has been idle for **45 minutes**, and the latest request had at least **30,000 input tokens**. It stays hidden while the model is replying, and after a compaction it waits for the next model reply.
+
+## Configure
+
+In your DSH profile's `cordis.patch.yml`, add `config` to the plugin entry (positive integers):
+
+```yaml
+- id: cache-expiry-reminder
+  name: dsh-cache-monitor
+  config:
+    idleMinutes: 45
+    minPromptTokens: 30000
+```
+
+On macOS desktop the file is usually `~/.dsh/profiles/desktop/cordis.patch.yml`. Restart DSH after editing. To test quickly, temporarily set both values to `1`.
+
+## How the numbers work
+
+- **Input tokens** = uncached input + cache reads + cache writes of the latest request. Every request resends the whole conversation, so this is roughly the size of the current context. The next message will be a little larger (the last reply plus your new text), hence "about".
+- **Idle time** counts from the end of the latest turn (or the last model reply). For saved conversations it is computed from the stored history.
+
+## Limitations
+
+- Whether the cache has really expired is **unknown**; the plugin only infers it from idle time. Providers differ, so tune `idleMinutes`.
+- Shown in the DSH conversation UI only, not the CLI.
+- Tested only on DSH 0.2.2-rc.5.
+- No cost estimate, only token counts.
+
+## License
+
+[MIT](LICENSE)

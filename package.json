@@ -15,7 +15,7 @@
     "./icon": "./icon.svg",
     "./package.json": "./package.json"
   },
-  "files": ["index.js", "client.js", "cordis.patch.yml", "locale", "docs", "icon.svg"],
+  "files": ["README.md", "README.en.md", "LICENSE", "index.js", "client.js", "cordis.patch.yml", "locale", "docs", "icon.svg"],
   "dsh": {
     "bundle": { "patch": "./cordis.patch.yml" },
     "client": {
