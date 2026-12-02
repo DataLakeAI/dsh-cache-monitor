@@ -61,7 +61,7 @@ Then restart DSH.
 
 ## When it shows up
 
-Both must hold (defaults): the conversation has been idle for **45 minutes**, and the latest request had at least **30,000 input tokens**. It stays hidden while the model is replying, and after a compaction it waits for the next model reply.
+Both must hold (defaults): the conversation has been idle for **45 minutes**, and the **whole current context** is at least **30,000 tokens** (read from the latest request's input, since every request resends the full conversation). It stays hidden while the model is replying, and after a compaction it waits for the next model reply.
 
 ## Configure
 
