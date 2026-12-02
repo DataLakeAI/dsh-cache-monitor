@@ -29,11 +29,38 @@ DeepSeek Harness (DSH) 的对话插件。
 
 要求：DSH **0.2.2-rc.5**（Desktop 或 Web 对话界面）。
 
-1. 下载本仓库：`git clone https://github.com/DataLakeAI/dsh-cache-monitor.git`
-2. 打开 DSH，进入 **插件** 面板，点击 **添加插件**，选择刚才下载的文件夹。
-3. 看到「缓存失效提醒」显示 **运行中**，即安装成功。
+### 命令行安装（推荐）
 
-更新或修改代码后，在插件面板把它**关掉再打开**；没生效就重启 DSH。
+```sh
+# 1. 下载源码
+git clone https://github.com/DataLakeAI/dsh-cache-monitor.git ~/dsh-plugins/dsh-cache-monitor
+
+# 2. 安装到 DSH（桌面版用 desktop；Web 版把 desktop 换成 web）
+dsh plugin --profile desktop add ~/dsh-plugins/dsh-cache-monitor
+```
+
+`dsh plugin` 会把参数原样交给 pnpm，在对应 profile 目录里完成安装并写入 `cordis.patch.yml`。
+装完后**重启 DSH**，在 **插件** 面板里看到「缓存失效提醒」显示 **运行中** 即成功。
+
+### 界面安装
+
+DSH 的 **插件** 面板 → **添加插件** → 选择上面下载的文件夹。
+
+### 更新
+
+```sh
+cd ~/dsh-plugins/dsh-cache-monitor && git pull
+```
+
+插件是以链接方式安装的，拉取新代码后在插件面板把它**关掉再打开**；没生效就重启 DSH，不需要重新安装。
+
+### 卸载
+
+```sh
+dsh plugin --profile desktop remove dsh-cache-monitor
+```
+
+然后重启 DSH。
 
 ## 触发条件
 

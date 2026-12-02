@@ -5,8 +5,29 @@
   "license": "MIT",
   "author": "DataLakeAI",
   "type": "module",
+  "main": "./index.js",
   "description": "A session cache expiry reminder for DeepSeek Harness.",
-  "engines": { "dsh": "0.2.2-rc.5" },
+  "homepage": "https://github.com/DataLakeAI/dsh-cache-monitor#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DataLakeAI/dsh-cache-monitor.git"
+  },
+  "bugs": {
+    "url": "https://github.com/DataLakeAI/dsh-cache-monitor/issues"
+  },
+  "keywords": [
+    "deepseek",
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "cache",
+    "prompt-cache",
+    "compact"
+  ],
+  "engines": {
+    "dsh": "0.2.2-rc.5",
+    "node": ">=20"
+  },
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
@@ -15,9 +36,21 @@
     "./icon": "./icon.svg",
     "./package.json": "./package.json"
   },
-  "files": ["README.md", "README.en.md", "LICENSE", "index.js", "client.js", "cordis.patch.yml", "locale", "docs", "icon.svg"],
+  "files": [
+    "README.md",
+    "README.en.md",
+    "LICENSE",
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale",
+    "docs",
+    "icon.svg"
+  ],
   "dsh": {
-    "bundle": { "patch": "./cordis.patch.yml" },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
     "client": {
       "platform": "web",
       "immediately": true,

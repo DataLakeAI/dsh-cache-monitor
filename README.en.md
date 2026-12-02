@@ -27,11 +27,37 @@ A conversation plugin for DeepSeek Harness (DSH). After a long pause, the model'
 
 Requires DSH **0.2.2-rc.5** (Desktop or Web conversation UI).
 
-1. `git clone https://github.com/DataLakeAI/dsh-cache-monitor.git`
-2. In DSH open the **Plugins** panel, click **Add plugin**, and pick the cloned folder.
-3. The plugin should show **Running**.
+### Command line (recommended)
 
-After changing the code, toggle the plugin off and on; restart DSH if that is not enough.
+```sh
+# 1. Get the source
+git clone https://github.com/DataLakeAI/dsh-cache-monitor.git ~/dsh-plugins/dsh-cache-monitor
+
+# 2. Install into DSH (desktop app: desktop; web UI: replace desktop with web)
+dsh plugin --profile desktop add ~/dsh-plugins/dsh-cache-monitor
+```
+
+`dsh plugin` forwards its arguments to pnpm inside the profile directory. **Restart DSH** afterwards; the plugin should show **Running** in the Plugins panel.
+
+### From the UI
+
+Plugins panel → **Add plugin** → pick the cloned folder.
+
+### Update
+
+```sh
+cd ~/dsh-plugins/dsh-cache-monitor && git pull
+```
+
+It is installed as a link, so just toggle the plugin off and on (restart DSH if needed); no reinstall.
+
+### Uninstall
+
+```sh
+dsh plugin --profile desktop remove dsh-cache-monitor
+```
+
+Then restart DSH.
 
 ## When it shows up
 
