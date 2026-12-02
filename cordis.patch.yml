@@ -1,0 +1,3 @@
+- insert:
+    - id: cache-expiry-reminder
+      name: dsh-cache-monitor
