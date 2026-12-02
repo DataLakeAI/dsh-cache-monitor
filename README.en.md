@@ -6,6 +6,8 @@ A conversation plugin for DeepSeek Harness (DSH). After a long pause, the model'
 
 ## What you see
 
+![The reminder bar](docs/assets/reminder-bar.png)
+
 **Normally**: one quiet line above the composer.
 
 > Idle for 12 min · Last request: 342,000 input tokens

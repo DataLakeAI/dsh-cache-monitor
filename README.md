@@ -8,6 +8,8 @@ DeepSeek Harness (DSH) 的对话插件。
 
 ## 效果
 
+![提醒条效果](docs/assets/reminder-bar.png)
+
 **平时**：输入框上方一行小字，不打扰。
 
 > 已空闲 12 分钟 · 上次输入 342,000 tokens
