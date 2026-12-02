@@ -92,6 +92,29 @@ On macOS desktop the file is usually `~/.dsh/profiles/desktop/cordis.patch.yml`.
 - Tested only on DSH 0.2.2-rc.5.
 - No cost estimate, only token counts.
 
+## Roadmap
+
+Planned directions, not commitments. Suggestions are welcome in [Issues](https://github.com/DataLakeAI/dsh-cache-monitor/issues).
+
+**Usability**
+- [ ] Edit thresholds from the Plugins panel (today you edit `cordis.patch.yml`)
+- [ ] Pick a default idle time per model provider (cache lifetimes differ)
+- [ ] Cost estimate: turn "re-read about 342K tokens" into an approximate price
+
+**Installation**
+- [ ] Publish to npm so `dsh plugin --profile desktop add dsh-cache-monitor` works
+- [ ] List in the DSH plugin marketplace
+
+**Reliability**
+- [ ] Automated tests (token math, idle formatting, cumulative hit rate)
+- [ ] GitHub Actions checks
+- [ ] Verify on more DSH versions
+- [ ] `CHANGELOG`
+
+**Other tools** (separate projects, not in this repo)
+- [ ] Claude Code: idle reminder and context size via the status line or hooks
+- [ ] Codex app: investigate its extension points first
+
 ## License
 
 [MIT](LICENSE)

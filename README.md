@@ -102,6 +102,29 @@ macOS 桌面版的配置文件通常在 `~/.dsh/profiles/desktop/cordis.patch.ym
 - 仅在 DSH 0.2.2-rc.5 上测试过，其他版本未验证。
 - 提醒里没有费用估算，只给出 tokens 数量。
 
+## 路线图 / 待办
+
+以下是计划中的方向，不代表承诺的时间。欢迎在 [Issues](https://github.com/DataLakeAI/dsh-cache-monitor/issues) 里提建议。
+
+**更好用**
+- [ ] 在插件面板里直接修改阈值（目前需要改 `cordis.patch.yml`）
+- [ ] 按模型提供方自动选择默认空闲时间（各家缓存有效期不同）
+- [ ] 费用估算：按模型单价把「重读约 342K tokens」换算成大致金额
+
+**更好装**
+- [ ] 发布到 npm，支持 `dsh plugin --profile desktop add dsh-cache-monitor` 一条命令安装
+- [ ] 登记到 DSH 插件市场
+
+**更可靠**
+- [ ] 自动测试（token 计算、空闲时间显示、累计命中率）
+- [ ] GitHub Actions 自动检查
+- [ ] 在更多 DSH 版本上验证
+- [ ] `CHANGELOG` 更新记录
+
+**其他工具**（会是单独的项目，不放在本仓库）
+- [ ] Claude Code 版：用状态栏或 hook 实现空闲提醒和上下文大小显示
+- [ ] Codex app：先调研它开放的扩展方式，再决定是否可行
+
 ## 文件结构
 
 ```
