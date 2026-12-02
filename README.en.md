@@ -10,7 +10,7 @@ A conversation plugin for DeepSeek Harness (DSH). After a long pause, the model'
 
 **Normally**: one quiet line above the composer.
 
-> Idle for 12 min · Last request: 342,000 input tokens
+> Idle for 12 min · Last request: 342,000 input tokens · Session cache hit rate 97%
 
 **After a long idle**: a warning bar.
 
@@ -82,6 +82,7 @@ On macOS desktop the file is usually `~/.dsh/profiles/desktop/cordis.patch.yml`.
 ## How the numbers work
 
 - **Input tokens** = uncached input + cache reads + cache writes of the latest request. Every request resends the whole conversation, so this is roughly the size of the current context. The next message will be a little larger (the last reply plus your new text), hence "about".
+- **Session cache hit rate** = cache reads ÷ total input, accumulated over the whole conversation (the same basis as the figure DSH shows below the composer; it is not reset by compaction). It is shown only in the quiet line, not in the warning bar, where a past hit rate would contradict "cache may have expired". Hidden when the provider reports no cache data.
 - **Idle time** counts from the end of the latest turn (or the last model reply). For saved conversations it is computed from the stored history.
 
 ## Limitations

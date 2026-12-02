@@ -58,6 +58,18 @@ function completedCompaction(event) {
   return event.type === 'compaction/end' && event.data.error === undefined
 }
 
+function historicalTotals(events) {
+  const totals = { prompt: 0, read: 0 }
+  for (const event of events) {
+    if (event.type !== 'assistant/message') continue
+    const usage = measure(event.data.usage)
+    if (!usage || usage.cacheReadTokens === null) continue
+    totals.prompt += usage.promptTokens
+    totals.read += usage.cacheReadTokens
+  }
+  return totals
+}
+
 function historicalState(events) {
   let turnEnd
   for (let index = events.length - 1; index >= 0; index--) {
@@ -100,6 +112,8 @@ export async function apply(ctx, config) {
       markView.call(this)
       this.sessions = new Map()
       this.history = new WeakMap()
+      // Whole-session cumulative usage; survives compaction, unlike `sessions`.
+      this.totals = new Map()
       this.thresholds = { idleMinutes, minPromptTokens }
 
       ctx.on('session/event', (session, event) => {
@@ -113,6 +127,15 @@ export async function apply(ctx, config) {
         const usage = measure(event.data.usage)
         state.promptTokens = usage?.promptTokens ?? null
         state.cacheReadTokens = usage?.cacheReadTokens ?? null
+        let totals = this.totals.get(session.id)
+        if (!totals && !ctx.get('sessionQuery')) {
+          totals = { prompt: 0, read: 0 }
+          this.totals.set(session.id, totals)
+        }
+        if (totals && usage && usage.cacheReadTokens !== null) {
+          totals.prompt += usage.promptTokens
+          totals.read += usage.cacheReadTokens
+        }
       }, { global: true })
 
       ctx.on('agent/status', ({ agent, status }) => {
@@ -122,6 +145,7 @@ export async function apply(ctx, config) {
 
       ctx.on('session/disposed', session => {
         this.sessions.delete(session.id)
+        this.totals.delete(session.id)
       }, { global: true })
     }
 
@@ -134,13 +158,23 @@ export async function apply(ctx, config) {
       return state
     }
 
-    withThresholds(state) {
-      return state ? { ...state, ...this.thresholds } : null
+    withThresholds(sessionId, state) {
+      if (!state) return null
+      const totals = this.totals.get(sessionId)
+      return {
+        ...state,
+        ...this.thresholds,
+        totalPromptTokens: totals?.prompt ?? null,
+        totalCacheReadTokens: totals?.read ?? null,
+      }
     }
 
-    view(sessionId, signal) {
-      if (this.sessions.has(sessionId)) return this.withThresholds(this.sessions.get(sessionId))
+    async view(sessionId, signal) {
       const query = ctx.get('sessionQuery')
+      if (this.sessions.has(sessionId)) {
+        if (!this.totals.has(sessionId) && query) await this.readHistory(query, sessionId, signal)
+        return this.withThresholds(sessionId, this.sessions.get(sessionId))
+      }
       return query ? this.readHistory(query, sessionId, signal) : null
     }
 
@@ -148,10 +182,11 @@ export async function apply(ctx, config) {
       let observation
       try {
         observation = await query.observeSession(sessionId, { signal, projectionMode: 'none' })
-        if (this.sessions.has(sessionId)) return this.withThresholds(this.sessions.get(sessionId))
         const { events } = observation
+        if (!this.totals.has(sessionId)) this.totals.set(sessionId, historicalTotals(events))
+        if (this.sessions.has(sessionId)) return this.withThresholds(sessionId, this.sessions.get(sessionId))
         if (!this.history.has(events)) this.history.set(events, historicalState(events))
-        return this.withThresholds(this.history.get(events))
+        return this.withThresholds(sessionId, this.history.get(events))
       } catch (error) {
         if (error?.code === 'SESSION_QUERY_SESSION_NOT_FOUND') return null
         throw error

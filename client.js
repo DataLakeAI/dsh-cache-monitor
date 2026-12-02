@@ -7,6 +7,7 @@ window.__ModuleLoader__.load({
     const dictionaries = {
       zh: {
         usage: '上次输入 {tokens} tokens',
+        usageHit: '上次输入 {tokens} tokens · 整个会话缓存命中率 {hit}',
         fullPrice: '下一条消息会按全价重读约 {tokens} tokens 的上下文。如果还要继续当前任务，建议先用费用较低的摘要模型压缩，再用原模型接着做。',
         idle: '已空闲 {minutes} 分钟',
         idleHours: '已空闲 {hours} 小时 {minutes} 分钟',
@@ -23,6 +24,7 @@ window.__ModuleLoader__.load({
       },
       en: {
         usage: 'Last request: {tokens} input tokens',
+        usageHit: 'Last request: {tokens} input tokens · Session cache hit rate {hit}',
         fullPrice: 'The next message will re-read about {tokens} tokens of context at full price. To continue this task, compact first with a lower-cost summarization model, then continue with your original model.',
         idle: 'Idle for {minutes} min',
         idleHours: 'Idle for {hours} hr {minutes} min',
@@ -72,6 +74,14 @@ window.__ModuleLoader__.load({
       border: '1px solid var(--dsw-alias-border-l1, currentColor)',
       borderRadius: 'var(--dsw-radius-md, 6px)',
       padding: '2px 7px',
+    }
+
+    function formatCacheHit(cacheReadTokens, promptTokens) {
+      if (!Number.isFinite(cacheReadTokens) || !(promptTokens > 0)) return null
+      const percent = 100 * cacheReadTokens / promptTokens
+      if (percent > 0 && percent < 0.1) return '<0.1%'
+      if (percent > 99.9 && percent < 100) return '>99.9%'
+      return `${Math.round(percent * 10) / 10}%`
     }
 
     function formatTokens(n) {
@@ -186,8 +196,12 @@ window.__ModuleLoader__.load({
       }
 
       if (handled || (!Number.isFinite(view?.promptTokens) && !compactOutcome)) return null
+      // Hit rate is the whole-session cumulative figure (same basis as DSH's own
+      // number). It is shown only in the quiet line: in the alert it would
+      // contradict "cache may have expired".
+      const hit = formatCacheHit(view?.totalCacheReadTokens, view?.totalPromptTokens)
       const usage = Number.isFinite(view?.promptTokens)
-        ? t('usage', { tokens: new Intl.NumberFormat().format(view.promptTokens) })
+        ? t(hit ? 'usageHit' : 'usage', { tokens: new Intl.NumberFormat().format(view.promptTokens), hit })
         : null
       const idle = minutes === null ? null : minutes < 60
         ? t('idle', { minutes })

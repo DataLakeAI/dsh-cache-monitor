@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Cache Expiry Reminder",
-    "description": "See idle time and the last request's input tokens above the composer. When the configurable idle and input thresholds are met, you can compact the current conversation or start a new one. Actual cache expiry is unknown. Compaction can call a model to summarize conversation history."
+    "description": "See idle time and the last request's input tokens and the session cache hit rate above the composer. When the configurable idle and input thresholds are met, you can compact the current conversation or start a new one. Actual cache expiry is unknown. Compaction can call a model to summarize conversation history."
   }
 }
