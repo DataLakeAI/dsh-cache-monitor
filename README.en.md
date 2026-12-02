@@ -117,6 +117,10 @@ Planned directions, not commitments. Suggestions are welcome in [Issues](https:/
 - [ ] Claude Code: idle reminder and context size via the status line or hooks
 - [ ] Codex app: investigate its extension points first
 
+## Acknowledgements
+
+Shared with the [LINUX DO](https://linux.do) community — thanks for the feedback.
+
 ## License
 
 [MIT](LICENSE)

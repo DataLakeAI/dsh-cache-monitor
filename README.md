@@ -138,6 +138,10 @@ docs/           详细说明
 package.json    插件清单（入口、版本要求）
 ```
 
+## 致谢
+
+本项目在 [LINUX DO](https://linux.do) 社区分享，感谢社区的交流与反馈。
+
 ## 许可证
 
 [MIT](LICENSE)
