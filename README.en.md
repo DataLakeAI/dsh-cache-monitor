@@ -88,6 +88,12 @@ On macOS desktop the file is usually `~/.dsh/profiles/desktop/cordis.patch.yml`.
 - **Session cache hit rate** = cache reads ÷ total input, accumulated over the whole conversation (the same basis as the figure DSH shows below the composer; it is not reset by compaction). It is shown only in the optional status line (`showStatus: true`), not in the warning bar, where a past hit rate would contradict "cache may have expired". Hidden when the provider reports no cache data.
 - **Idle time** counts from the end of the latest turn (or the last model reply). For saved conversations it is computed from the stored history.
 
+## FAQ
+
+**Why no reminder?** All of these must hold: idle for at least `idleMinutes` (default 45), current context at least `minPromptTokens` (default 30,000), the conversation is not running, and you have not dismissed this idle period.
+
+**Want idle time and hit rate always visible?** Set `showStatus: true` for a quiet status line.
+
 ## Limitations
 
 - Whether the cache has really expired is **unknown**; the plugin only infers it from idle time. Providers differ, so tune `idleMinutes`.
@@ -110,7 +116,7 @@ Planned directions, not commitments. Suggestions are welcome in [Issues](https:/
 
 **Reliability**
 - [x] Automated tests (token math, idle logic, cumulative hit rate, config validation): `npm test`
-- [x] GitHub Actions checks (Node 20 / 22)
+- [x] GitHub Actions workflow (Node 20 / 22); currently disabled because of an account billing issue, run `npm test` locally
 - [ ] Verify on more DSH versions
 - [x] `CHANGELOG`
 
