@@ -108,11 +108,12 @@ Planned directions, not commitments. Suggestions are welcome in [Issues](https:/
 **Usability**
 - [ ] Edit thresholds from the Plugins panel (today you edit `cordis.patch.yml`)
 - [ ] Pick a default idle time per model provider (cache lifetimes differ)
+- [ ] Early warning (optional, off by default): remind before the cache is likely to expire, when compacting still mostly reads cached input and is cheaper. Needs verified cache lifetimes per model first
 - [ ] Cost estimate: turn "re-read about 342K tokens" into an approximate price
 
 **Installation**
 - [x] Publish to npm ([dsh-cache-monitor](https://www.npmjs.com/package/dsh-cache-monitor))
-- [ ] List in the DSH plugin marketplace
+- [ ] List in the DSH plugin marketplace (submitted as [PR #20752](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/20752), awaiting review)
 
 **Reliability**
 - [x] Automated tests (token math, idle logic, cumulative hit rate, config validation): `npm test`

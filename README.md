@@ -116,11 +116,12 @@ macOS 桌面版的配置文件通常在 `~/.dsh/profiles/desktop/cordis.patch.ym
 **更好用**
 - [ ] 在插件面板里直接修改阈值（目前需要改 `cordis.patch.yml`）
 - [ ] 按模型提供方自动选择默认空闲时间（各家缓存有效期不同）
+- [ ] 提前提醒（可选，默认关闭）：缓存可能快过期时就提示，此时压缩读取的多半还是缓存，比过期后再压缩便宜。需要先弄清各模型缓存的实际保留时间
 - [ ] 费用估算：按模型单价把「重读约 342K tokens」换算成大致金额
 
 **更好装**
 - [x] 发布到 npm（[dsh-cache-monitor](https://www.npmjs.com/package/dsh-cache-monitor)）
-- [ ] 登记到 DSH 插件市场
+- [ ] 登记到 DSH 插件市场（已提交 [PR #20752](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/20752)，等待审核）
 
 **更可靠**
 - [x] 自动测试（token 计算、空闲判断、累计命中率、配置校验），运行 `npm test`
