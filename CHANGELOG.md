@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.2 — 2026-12-03
+
+- 平时不再常驻显示小字，只在缓存可能过期时弹出提醒条；新增配置 `showStatus: true` 可恢复常驻小字。
+  The quiet status line is now off by default (opt in with `showStatus: true`); only the expiry alert shows.
+- 修复小字没有背景、被下方聊天内容透出叠字的问题。
+  Fix message text showing through the status line (added an opaque background).
+
 ## 0.1.1 — 2026-12-02
 
 - 平时那一行显示整个会话的累计缓存命中率（与 DSH 自带的命中率同一口径）；提醒条里不显示。

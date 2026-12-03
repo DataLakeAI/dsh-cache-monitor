@@ -53,6 +53,10 @@ window.__ModuleLoader__.load({
       fontSize: 12,
       lineHeight: 1.5,
       color: 'var(--dsw-alias-label-secondary, currentColor)',
+      // Opaque backdrop: the dock floats over the transcript, so without it
+      // message text shows through the quiet line.
+      background: 'var(--dsw-specific-menu, Canvas)',
+      borderRadius: 'var(--dsw-radius-md, 8px)',
     }
     const warning = {
       border: '1px solid var(--dsw-alias-border-l1, currentColor)',
@@ -199,6 +203,8 @@ window.__ModuleLoader__.load({
       // Hit rate is the whole-session cumulative figure (same basis as DSH's own
       // number). It is shown only in the quiet line: in the alert it would
       // contradict "cache may have expired".
+      // Outside the alert the status line is opt-in (config `showStatus`).
+      if (!alert && !view?.showStatus && !compactOutcome) return null
       const hit = formatCacheHit(view?.totalCacheReadTokens, view?.totalPromptTokens)
       const usage = Number.isFinite(view?.promptTokens)
         ? t(hit ? 'usageHit' : 'usage', { tokens: new Intl.NumberFormat().format(view.promptTokens), hit })
@@ -212,7 +218,7 @@ window.__ModuleLoader__.load({
         h('div', { style: { flex: '1 1 250px' } },
           alert
             ? h('div', null, h('strong', { role: 'status' }, t('expiry')), ' · ', idle)
-            : [idle, usage].filter(Boolean).join(' · '),
+            : (view?.showStatus ? [idle, usage].filter(Boolean).join(' · ') : null),
           alert && Number.isFinite(view?.promptTokens)
             && h('div', null, t('fullPrice', { tokens: formatTokens(view.promptTokens) })),
           compactOutcome && h('div', { role: 'alert' }, compactOutcome.text)),

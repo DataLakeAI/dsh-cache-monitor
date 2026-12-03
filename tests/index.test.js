@@ -14,14 +14,16 @@ const msg = (turn, time, usage) => ({ type: 'assistant/message', time, data: { t
 const end = (turn, time, kind) => ({ type: 'turn/end', time, data: { turn, reason: kind ? { kind } : undefined } })
 const compacted = (error) => ({ type: 'compaction/end', data: { error } })
 
-test('Config: defaults are 45 minutes and 30,000 tokens', () => {
-  assert.deepEqual(validate(undefined).value, { idleMinutes: 45, minPromptTokens: 30_000 })
-  assert.deepEqual(validate({}).value, { idleMinutes: 45, minPromptTokens: 30_000 })
+test('Config: defaults are 45 minutes, 30,000 tokens, status line off', () => {
+  assert.deepEqual(validate(undefined).value, { idleMinutes: 45, minPromptTokens: 30_000, showStatus: false })
+  assert.deepEqual(validate({}).value, { idleMinutes: 45, minPromptTokens: 30_000, showStatus: false })
 })
 
 test('Config: accepts positive integer overrides', () => {
-  assert.deepEqual(validate({ idleMinutes: 1, minPromptTokens: 1000 }).value, { idleMinutes: 1, minPromptTokens: 1000 })
-  assert.deepEqual(validate({ idleMinutes: 10 }).value, { idleMinutes: 10, minPromptTokens: 30_000 })
+  assert.deepEqual(validate({ idleMinutes: 1, minPromptTokens: 1000 }).value, { idleMinutes: 1, minPromptTokens: 1000, showStatus: false })
+  assert.deepEqual(validate({ idleMinutes: 10 }).value, { idleMinutes: 10, minPromptTokens: 30_000, showStatus: false })
+  assert.equal(validate({ showStatus: true }).value.showStatus, true)
+  assert.ok(validate({ showStatus: 'yes' }).issues)
 })
 
 test('Config: rejects zero, negatives, floats, strings and non-objects', () => {

@@ -77,6 +77,7 @@ In your DSH profile's `cordis.patch.yml`, add `config` to the plugin entry (posi
   config:
     idleMinutes: 45
     minPromptTokens: 30000
+    showStatus: false   # true = also show a quiet status line when idle time is short
 ```
 
 On macOS desktop the file is usually `~/.dsh/profiles/desktop/cordis.patch.yml`. Restart DSH after editing. To test quickly, temporarily set both values to `1`.
@@ -84,7 +85,7 @@ On macOS desktop the file is usually `~/.dsh/profiles/desktop/cordis.patch.yml`.
 ## How the numbers work
 
 - **Input tokens** = uncached input + cache reads + cache writes of the latest request. Every request resends the whole conversation, so this is roughly the size of the current context. The next message will be a little larger (the last reply plus your new text), hence "about".
-- **Session cache hit rate** = cache reads ÷ total input, accumulated over the whole conversation (the same basis as the figure DSH shows below the composer; it is not reset by compaction). It is shown only in the quiet line, not in the warning bar, where a past hit rate would contradict "cache may have expired". Hidden when the provider reports no cache data.
+- **Session cache hit rate** = cache reads ÷ total input, accumulated over the whole conversation (the same basis as the figure DSH shows below the composer; it is not reset by compaction). It is shown only in the optional status line (`showStatus: true`), not in the warning bar, where a past hit rate would contradict "cache may have expired". Hidden when the provider reports no cache data.
 - **Idle time** counts from the end of the latest turn (or the last model reply). For saved conversations it is computed from the stored history.
 
 ## Limitations

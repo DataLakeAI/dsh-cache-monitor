@@ -5,14 +5,18 @@ export const name = 'dsh-cache-monitor'
 export const inject = ['profileContext']
 
 const defaults = { idleMinutes: 45, minPromptTokens: 30_000 }
+const optionDefaults = { showStatus: false }
 
 function configJsonSchema() {
   return {
     type: 'object',
-    properties: Object.fromEntries(Object.entries(defaults).map(([key, defaultValue]) => [
-      key,
-      { type: 'integer', minimum: 1, maximum: Number.MAX_SAFE_INTEGER, default: defaultValue },
-    ])),
+    properties: {
+      ...Object.fromEntries(Object.entries(defaults).map(([key, defaultValue]) => [
+        key,
+        { type: 'integer', minimum: 1, maximum: Number.MAX_SAFE_INTEGER, default: defaultValue },
+      ])),
+      showStatus: { type: 'boolean', default: optionDefaults.showStatus },
+    },
   }
 }
 
@@ -22,18 +26,22 @@ export const Config = {
     vendor: name,
     jsonSchema: { input: configJsonSchema, output: configJsonSchema },
     validate(input) {
-      if (input === undefined) return { value: { ...defaults } }
+      if (input === undefined) return { value: { ...defaults, ...optionDefaults } }
       if (input === null || typeof input !== 'object' || Array.isArray(input)) {
         return { issues: [{ message: 'Expected an object with reminder thresholds' }] }
       }
 
-      const value = { ...defaults }
+      const value = { ...defaults, ...optionDefaults }
       const issues = []
       for (const key of Object.keys(defaults)) {
         if (!Object.hasOwn(input, key)) continue
         const threshold = input[key]
         if (Number.isSafeInteger(threshold) && threshold >= 1) value[key] = threshold
         else issues.push({ path: [key], message: 'Expected a positive safe integer' })
+      }
+      if (Object.hasOwn(input, 'showStatus')) {
+        if (typeof input.showStatus === 'boolean') value.showStatus = input.showStatus
+        else issues.push({ path: ['showStatus'], message: 'Expected true or false' })
       }
       return issues.length ? { issues } : { value }
     },
@@ -107,14 +115,14 @@ export async function apply(ctx, config) {
   })
 
   class CacheMonitor extends TypertRemoteService {
-    constructor(ctx, { idleMinutes, minPromptTokens }) {
+    constructor(ctx, { idleMinutes, minPromptTokens, showStatus }) {
       super(ctx, 'cacheMonitor')
       markView.call(this)
       this.sessions = new Map()
       this.history = new WeakMap()
       // Whole-session cumulative usage; survives compaction, unlike `sessions`.
       this.totals = new Map()
-      this.thresholds = { idleMinutes, minPromptTokens }
+      this.thresholds = { idleMinutes, minPromptTokens, showStatus }
 
       ctx.on('session/event', (session, event) => {
         if (completedCompaction(event)) {

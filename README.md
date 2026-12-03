@@ -10,9 +10,7 @@ DeepSeek Harness (DSH) 的对话插件。
 
 ![提醒条效果](docs/assets/reminder-bar.png)
 
-**平时**：输入框上方一行小字，不打扰。
-
-> 已空闲 12 分钟 · 上次输入 342,000 tokens · 整个会话缓存命中率 97%
+**平时**：什么都不显示，不打扰。（想常驻一行状态小字，见下方「修改阈值」里的 `showStatus`。）
 
 **空闲够久之后**：变成带警告边框的提醒条。
 
@@ -77,7 +75,7 @@ git clone https://github.com/DataLakeAI/dsh-cache-monitor.git ~/dsh-plugins/dsh-
 
 ## 修改阈值
 
-在你当前 DSH 配置的 `cordis.patch.yml` 中，给插件条目加上 `config`（两项都是正整数）：
+在你当前 DSH 配置的 `cordis.patch.yml` 中，给插件条目加上 `config`（前两项是正整数，`showStatus` 是 true/false）：
 
 ```yaml
 - id: cache-expiry-reminder
@@ -85,6 +83,7 @@ git clone https://github.com/DataLakeAI/dsh-cache-monitor.git ~/dsh-plugins/dsh-
   config:
     idleMinutes: 45        # 空闲多少分钟后提醒
     minPromptTokens: 30000 # 上次输入至少多少 tokens 才提醒
+    showStatus: false      # 设为 true：平时也显示一行小字（空闲时间 · 上次输入 · 缓存命中率）
 ```
 
 macOS 桌面版的配置文件通常在 `~/.dsh/profiles/desktop/cordis.patch.yml`。修改后重启 DSH。
@@ -94,7 +93,7 @@ macOS 桌面版的配置文件通常在 `~/.dsh/profiles/desktop/cordis.patch.ym
 
 - **上次输入 / 342K tokens**：当前整段上下文的大小，取自最近一次模型请求的总输入量，即「未命中缓存的输入 + 命中缓存的输入 + 新写入缓存的输入」。每次请求都会带上整段对话，所以它约等于当前整段上下文的大小。
 - 下一条消息发出时，上下文还会多出模型上一轮的回复和你新发的内容，所以实际会略大，文案里写的是「约」。
-- **整个会话缓存命中率**：整个会话累计的「命中缓存的输入 ÷ 全部输入」，和 DSH 下方显示的命中率是同一口径，压缩后也不会清零。只在平时那一行显示；提醒条里不显示，因为它反映的是过去的缓存状态，会和「缓存可能已过期」矛盾。拿不到缓存数据时这一项不显示。
+- **整个会话缓存命中率**：整个会话累计的「命中缓存的输入 ÷ 全部输入」，和 DSH 下方显示的命中率是同一口径，压缩后也不会清零。只在 `showStatus: true` 的小字里显示；提醒条里不显示，因为它反映的是过去的缓存状态，会和「缓存可能已过期」矛盾。拿不到缓存数据时这一项不显示。
 - **空闲时长**：从最近一轮结束（或最后一次模型回复）算起。打开历史对话时，会读取已保存的记录来计算。
 
 ## 已知限制
